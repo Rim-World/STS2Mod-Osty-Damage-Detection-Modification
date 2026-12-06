@@ -5,8 +5,8 @@
 | 编号 | 文档 | 类型 | 说明 |
 |---|---|---|---|
 | 001 | [奥斯提受击判定机制调研](001-T-奥斯提受击判定机制调研.md) | T | `DieForYouPower` 吸收链路、`SuckPower` / `ImbalancedPower` 的误判根因、107/110/111 三版本比对、`WasFullyBlocked` 影响面评估、三条候选修复路线（结论推荐路线 C）。2026-12-06 增加 0.111.1/0.114.0 复核入口 |
-| 002 | [0.111.1 与 0.114.0 兼容性评估报告](002-R-0.111.1与0.114.0兼容性评估.md) | R | 目标方法、`DamageResult`、伤害结算重构、双版本编译、清单门槛、实机测试清单与风险 |
-| 003 | [0.114.0 伤害结算差异证据](003-E-0.114.0伤害结算差异证据.md) | E | 程序集哈希、目标方法比对、`GetDamageResults` / `ApplyDamageResults` / `AttackCommand.Execute` / `ModManager` 代码证据、编译记录 |
+| 002 | [0.111.1 与 0.114.0 兼容性评估报告](002-R-0.111.1与0.114.0兼容性评估.md) | R | 目标方法、`DamageResult`、伤害结算重构、瓦皮 `preBlockRedirect` 路径、双版本编译、清单门槛、实机测试清单与风险 |
+| 003 | [0.114.0 伤害结算差异证据](003-E-0.114.0伤害结算差异证据.md) | E | 程序集哈希、目标方法比对、`GetDamageResults` / `ApplyDamageResults` / `AttackCommand.Execute` / `ModManager` 代码证据、瓦皮 `preBlockRedirect` 证据、编译记录 |
 
 ## 相关上下文
 
