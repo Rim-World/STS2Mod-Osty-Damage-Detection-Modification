@@ -1,15 +1,19 @@
 # 输出产物索引（10.OUTPUT）
 
-本目录存放构建产物、发布包与备份，内容不入库（`.gitignore` 只放行本文件）。子目录约定：`01-构建产物/`、`02-发布包/`、`03-备份/`。
+本目录存放构建产物、发布包、发布素材与备份。除 `output.md` 与 `04-发布素材/` 外，目录内容不入库（见 `.gitignore`）。子目录约定：`01-构建产物/`、`02-发布包/`、`03-备份/`、`04-发布素材/`。
 
 | 时间 | 名称 | 版本号 | 大小 | 说明 |
 |---|---|---|---|---|
-| 2026-11-01 19:51 | `02-发布包/OstyDamageDetectionMod.v1.0.zip` | 1.0 | 284419 B（278 KB） | 运行包。取自游戏 `mods\OstyDamageDetectionMod\`，含 dll（13312 B）、json（664 B）、pck（269392 B）、pdb（14216 B）；已排除以 `.` 开头的目录（`.sts2-workshop-uploader`） |
-| 2026-11-01 19:51 | `02-发布包/OstyDamageDetectionModSourceCode.zip` | 1.0 | 158127 B（155 KB） | 源码包。取自 `9.SRC\OstyDamageDetectionMod\`，共 17 个文件；已排除 `.godot/`、`bin/`、`obj/`、`*.dll`、`*.pck`、`*.pdb`，内含工程 README（中英） |
+| 2026-11-01 19:51 | `02-发布包/OstyDamageDetectionMod.v1.0.zip` | 1.0 | 284,419 B（278 KB） | 运行包。取自游戏 `mods\OstyDamageDetectionMod\`，含 dll（13,312 B）、json（664 B）、pck（269,392 B）、pdb（14,216 B）；已排除以 `.` 开头的目录（`.sts2-workshop-uploader`） |
+| 2026-11-01 19:51 | `02-发布包/OstyDamageDetectionModSourceCode.zip` | 1.0 | 158,127 B（155 KB） | 源码包。取自 `9.SRC\OstyDamageDetectionMod\`，共 17 个文件；已排除 `.godot/`、`bin/`、`obj/`、`*.dll`、`*.pck`、`*.pdb`，内含工程 README（中英） |
+| 2026-12-06 19:13 | `04-发布素材/description/` | 1.0 | 5,934 B（2 文件） | 创意工坊文案：`奥斯提受击_中文.md`（2,629 B）、`奥斯提受击_英文.md`（3,305 B）。由根目录 `description/` 迁入 |
+| 2026-12-06 19:13 | `04-发布素材/pics/` | 1.0 | 22,895,815 B（10 文件） | 封面与附加配图。由根目录 `pics/` 迁入；含 `Osty.png`、`Osty_small.png` 与 `附加图/` 下 4 组大图/小图 |
 
 ## 说明
 
 - `01-构建产物/`：当前为空。实际构建输出由 `9.SRC\OstyDamageDetectionMod\build.ps1` 直接写入游戏 `mods\OstyDamageDetectionMod\` 与源码目录下的 `.godot\mono\temp\bin\Debug\`，未在本目录留存副本。
+- `02-发布包/`：两个 zip 仍为 1.0 的 2026-08-15 构建产物；2026-12-06 未重新编译、未重新打包。
 - `03-备份/`：当前为空。
-- 两个发布包的内容与游戏内已安装构建一致（2026-08-15 19:00 产物），本次仅做打包，未重新编译。
-- 产物不入库，需要重新生成时用 `TMP\02-缓存与临时\make-release-zips.ps1`（该脚本为一次性打包脚本，未放入 `TOOLS/`）。
+- `04-发布素材/`：创意工坊文案与配图，属于发布材料，允许入库；不含游戏运行产物。
+- 两个发布包的内容与游戏内已安装构建一致（2026-08-15 19:00 产物）。本次仅迁移发布素材，未重新编译。
+- 原一次性打包脚本 `TMP\02-缓存与临时\make-release-zips.ps1` 已在 2026-11-01 清理中移入回收站；需要重新打包时按当前目录内容重建脚本。

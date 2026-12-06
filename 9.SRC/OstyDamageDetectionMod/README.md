@@ -2,11 +2,11 @@ English | [中文](README.zh.md)
 
 ## 1\. Environment
 
-This mod does not depend on any base mod. It supports Default 107 and Public Beta 111.
+This mod does not depend on any base mod. It supports release 0.111.1 and public beta 0.114.0. The build has been compile-verified against both versions.
 
 On game startup, the mod checks whether the "Fossil Stalker drain" and "Bowlbug imbalance" mechanics exist in the current game build; if a future version changes these mechanics so that they can no longer be found, the mod will automatically skip the affected part and only log a message, without errors or crashes.
 
-In theory, as long as there are no major API updates or changes to the related mechanics, this mod should automatically adapt to new versions without any modification.
+For the supported versions 0.111.1 and 0.114.0, no code change is required. Future versions are not guaranteed to adapt automatically.
 
 ## 2\. Language Support
 
@@ -35,7 +35,7 @@ It remains far behind the 3rd-ranked Regent, and extremely far behind the top tw
 
 ## 5\. Compatibility and Bugs
 
-This mod is written with minimal dependencies and should normally be compatible with most mods, and is unlikely to break with new Beta updates.
+This mod is written with minimal dependencies and should normally be compatible with most mods. It is compile-verified against 0.111.1 and 0.114.0; later game versions are not guaranteed.
 
 However, this mod does not guarantee compatibility with pirated, modified, mobile, old versions, or niche and secondary mods.
 

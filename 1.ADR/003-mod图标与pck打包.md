@@ -1,7 +1,9 @@
 # ADR-003：mod 图标与 pck 打包
 
 - 日期：2026-08-15
-- 状态：**已实施**
+- 状态：**已实施**；发布素材路径已迁移至 `10.OUTPUT/04-发布素材/`（2026-12-06）
+
+> 路径更新：原 `pics\Osty_small.png` 现为 `10.OUTPUT/04-发布素材/pics/Osty_small.png`；工程内图标仍为 `9.SRC/OstyDamageDetectionMod/OstyDamageDetectionMod/mod_image.png`。
 
 ## 决策
 

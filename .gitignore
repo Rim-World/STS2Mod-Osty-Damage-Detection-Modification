@@ -22,6 +22,8 @@ mono_crash.*.json
 # ── 本地运行环境（不入库）──
 10.OUTPUT/*
 !10.OUTPUT/output.md
+!10.OUTPUT/04-发布素材/
+!10.OUTPUT/04-发布素材/**
 TMP/*
 !TMP/TMP.md
 PRIVACY/

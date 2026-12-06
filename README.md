@@ -6,6 +6,7 @@ A Slay the Spire 2 mod that fixes hit detection for Osty, the Necrobinder's pet:
 
 - 当前版本：**1.0**
 - ModId：`OstyDamageDetectionMod`
+- 支持版本：正式版 **0.111.1**、公开测试版 **0.114.0**
 - 开源地址：<https://github.com/Rim-World/STS2Mod-Osty-Damage-Detection-Modification>
 
 ## 功能
@@ -23,12 +24,16 @@ A Slay the Spire 2 mod that fixes hit detection for Osty, the Necrobinder's pet:
 
 | 项目 | 说明 |
 |---|---|
-| 游戏版本 | default 107、public beta 111（目标方法在 107 / 110 / 111 中一致） |
+| 游戏版本 | 正式版 0.111.1、公开测试版 0.114.0 |
+| 建议构建基准 | 0.111.1（最低支持版本）；0.114.0 编译验证通过 |
 | Mod 依赖 | 无（`dependencies: []`） |
 | 玩法影响 | 有（清单 `affects_gameplay: true`） |
 | 本地化 | 无文本内容，所有语言版本的游戏表现一致 |
+| 实机验证 | 未完成（0.111.1 / 0.114.0 均待验证） |
 
-游戏启动时会检测两个目标机制是否存在；未来版本若改动了相关机制导致找不到，mod 自动跳过对应部分并只记录日志，不报错、不崩溃，因此清单不设 `min_game_version`。
+游戏启动时会检测两个目标机制是否存在；未来版本若改动了相关机制导致找不到，mod 自动跳过对应部分并只记录日志，不报错、不崩溃，因此清单不设版本上限。旧版本 107、110、111.0 不再列入支持范围。
+
+0.114.0 重写了伤害结算的内部实现，但两个补丁目标与所依赖的 `DamageResult` 字段没有变化。评估依据见 `3.DOCS/002-R-0.111.1与0.114.0兼容性评估.md`。
 
 不保证与盗版、修改版、移动版、老旧版本或冷门 mod、次级 mod 的兼容性。
 
@@ -56,11 +61,11 @@ cd 9.SRC\OstyDamageDetectionMod
 3. `Godot --headless --export-pack "Windows Desktop"`：生成 `OstyDamageDetectionMod.pck`（仅含 mod 列表图标）；
 4. 把 dll / pdb / json 拷贝到游戏 `mods\OstyDamageDetectionMod`。
 
-工程引用的 `sts2.dll`、`0Harmony.dll` 从游戏 `data_sts2_windows_x86_64\` 读取，`build.ps1` 中的游戏目录与 Godot 路径为本机绝对路径，换机器需修改。
+工程引用的 `sts2.dll`、`0Harmony.dll` 从游戏 `data_sts2_windows_x86_64\` 读取，`build.ps1` 中的游戏目录与 Godot 路径为本机绝对路径，换机器需修改。发版时应把引用切换到 0.111.1 程序集编译，再用 0.114.0 复编验证；当前脚本尚未参数化，见 `2.PLANS/002-M-0.111.1与0.114.0兼容适配.md`。
 
 ## 目录结构
 
-```
+```text
 STS2Mod-修改奥斯提受击判定/
 ├── AGENTS.md              # 工作区规则
 ├── README.md              # 本文件
@@ -73,32 +78,35 @@ STS2Mod-修改奥斯提受击判定/
 ├── 4.SDD/                 # 软件设计文档，SDD.md 为索引
 ├── 5.ChangeLog/           # 分版本日志，ChangeLog.md 为索引
 ├── 9.SRC/                 # 源码（OstyDamageDetectionMod/，含其工程 README）
-├── 10.OUTPUT/             # 构建产物与发布包，output.md 为索引
+├── 10.OUTPUT/             # 构建产物、发布包与发布素材，output.md 为索引
 ├── PRIVACY/               # 机密信息位，PRIVACY.md 为索引
 ├── TMP/                   # 临时与过程文件，TMP.md 为索引
-├── TOOLS/                 # 工具与自写脚本，TOOLS.md 为索引
-├── description/           # 创意工坊文案（中英）
-└── pics/                  # 封面与配图
+└── TOOLS/                 # 工具与自写脚本，TOOLS.md 为索引
 ```
+
+创意工坊文案与配图已迁移到 `10.OUTPUT/04-发布素材/`：
+
+- `10.OUTPUT/04-发布素材/description/`：中文、英文创意工坊文案；
+- `10.OUTPUT/04-发布素材/pics/`：封面与附加配图。
 
 ## 文档索引
 
 | 目录 | 索引 | 内容 |
 |---|---|---|
-| `1.ADR/` | [ADR.md](1.ADR/ADR.md) | 路线选型、构建与安装、图标与 pck 打包三项决策 |
-| `2.PLANS/` | [PLANS.md](2.PLANS/PLANS.md) | 总的修复计划与施工记录 |
-| `3.DOCS/` | [DOCS.md](3.DOCS/DOCS.md) | 奥斯提受击判定机制的调研笔记 |
-| `4.SDD/` | [SDD.md](4.SDD/SDD.md) | 总体设计（模块划分、补丁策略、数据流、异常与兼容设计） |
-| `5.ChangeLog/` | [ChangeLog.md](5.ChangeLog/ChangeLog.md) | 1.0 的完整版本记录 |
-| `10.OUTPUT/` | [output.md](10.OUTPUT/output.md) | 本地构建产物与发布包登记 |
+| `1.ADR/` | [ADR.md](1.ADR/ADR.md) | 路线选型、构建与安装、图标与 pck、版本范围收窄 |
+| `2.PLANS/` | [PLANS.md](2.PLANS/PLANS.md) | 总的修复计划与 0.111.1/0.114.0 兼容适配计划 |
+| `3.DOCS/` | [DOCS.md](3.DOCS/DOCS.md) | 机制调研、兼容性评估报告、0.114.0 伤害结算证据 |
+| `4.SDD/` | [SDD.md](4.SDD/SDD.md) | 总体设计与版本兼容层设计 |
+| `5.ChangeLog/` | [ChangeLog.md](5.ChangeLog/ChangeLog.md) | 1.0 发布记录与 2026-12-06 维护记录 |
+| `10.OUTPUT/` | [output.md](10.OUTPUT/output.md) | 本地构建产物、发布包与发布素材登记 |
 
-面向玩家的说明文档在 `description/`（中文、英文各一份），源码内另有一份英文 / 中文 README：`9.SRC/OstyDamageDetectionMod/README.md` 与 `README.zh.md`。
+面向玩家的说明文档在 `10.OUTPUT/04-发布素材/description/`（中文、英文各一份），源码内另有一份英文 / 中文 README：`9.SRC/OstyDamageDetectionMod/README.md` 与 `README.zh.md`。
 
 ## 版本
 
-当前版本 **1.0**（2026-08-15 构建安装）。版本沿革见 [CHANGELOG.md](CHANGELOG.md)。
+当前版本 **1.0**（2026-08-15 构建安装）。2026-12-06 完成 0.111.1/0.114.0 兼容性评估，源码未改、未重新构建。版本沿革见 [CHANGELOG.md](CHANGELOG.md)。
 
-已知问题：实机验证项（启动日志补丁计数、mod 列表图标、场景 A / B、无奥斯提回归）尚未全部完成。
+已知问题：实机验证项（启动日志补丁计数、mod 列表图标、场景 A / B、无奥斯提回归、0.114.0 荆棘边界）尚未完成。
 
 ## 致谢
 

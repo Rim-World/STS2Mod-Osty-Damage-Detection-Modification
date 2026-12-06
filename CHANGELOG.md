@@ -4,13 +4,44 @@
 
 ## 未发布
 
-### 变更
+### 2026-12-06 兼容性复核与文档重整
+
+#### 新增
+
+- `3.DOCS/002-R-0.111.1与0.114.0兼容性评估.md`：0.111.1 与 0.114.0 的静态比对、双版本编译、清单门槛与实机测试清单。
+- `3.DOCS/003-E-0.114.0伤害结算差异证据.md`：程序集哈希、目标方法比对、`GetDamageResults` / `ApplyDamageResults` / `AttackCommand` / `ModManager` 代码证据。
+- `1.ADR/004-游戏版本支持范围收窄.md`：只支持 0.111.1 与 0.114.0，单一 DLL，用最低版本编译。
+- `2.PLANS/002-M-0.111.1与0.114.0兼容适配.md`：兼容适配工作项与测试清单。
+- `4.SDD/002-版本兼容层设计.md`：支持矩阵、允许与禁止的 API、运行时守卫、构建流程、失败模式。
+- `5.ChangeLog/002-1.0-2026-12-06.md`：本次维护记录。
+
+#### 变更
+
+- 支持声明从 `default 107、public beta 111` 改为正式版 0.111.1、公开测试版 0.114.0；README、源码内 README、创意工坊文案同步更新。
+- 创意工坊文案与配图从根目录 `description/`、`pics/` 迁移到 `10.OUTPUT/04-发布素材/`。
+- `README.md` 目录树、文档索引、构建说明与已知问题更新；`10.OUTPUT/output.md`、`TOOLS/TOOLS.md`、`TMP/TMP.md` 同步更新。
+- ADR 文件名与正文编号对齐：`002-构建与安装.md`、`003-mod图标与pck打包.md`；历史 ADR 正文不改，只加状态说明。
+
+#### 修复
+
+- 修正 ADR 索引中「文件编号与正文 `ADR-00x` 错位」的说明与链接。
+- 修正根 README 中仍指向 `description/`、`pics/` 的路径。
+
+#### 说明
+
+- 本次未修改任何 `.cs` / `.csproj` / `project.godot` / `export_presets.cfg` / `build.ps1` / mod 清单内容；未重新构建，发布包仍为 1.0 的 2026-08-15 产物。
+- 0.111.1 与 0.114.0 的实机验证尚未完成；编译验证结果为 0 警告、0 错误。
+- 提交编号：待回填。
+
+### 2026-11-01 仓库整理
+
+#### 变更
 
 - 仓库整理为 AGENTS 规定的十目录结构：`adr/` → `1.ADR/`，`plans/` → `2.PLANS/`，`docs/` → `3.DOCS/`，`src/` → `9.SRC/`。
 - 新增 `4.SDD/`（总体设计）、`5.ChangeLog/`（分版本日志）、`10.OUTPUT/`、`PRIVACY/`、`TMP/`、`TOOLS/` 目录与索引。
 - 补全根 `README.md`（Standard-Readme 结构）、`CHANGELOG.md`、根 `.gitignore`。
 
-### 说明
+#### 说明
 
 - 本次整理只移动与重命名文件、补写文档，未改动任何 `.cs` / `.csproj` / `project.godot` / `export_presets.cfg` / `build.ps1` / mod 清单内容，构建产物与行为不变。
 - 提交编号：`5c33389`（chore(repo): 整理为 AGENTS 十目录结构并补全文档）。
