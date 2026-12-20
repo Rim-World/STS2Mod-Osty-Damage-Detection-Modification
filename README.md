@@ -7,7 +7,7 @@ A Slay the Spire 2 mod that fixes hit detection for Osty, the Necrobinder's pet:
 - 当前版本：**1.0**
 - ModId：`OstyDamageDetectionMod`
 - 支持版本：正式版 **0.111.1**、公开测试版 **0.114.0**
-- 开源地址：<https://github.com/Rim-World/STS2Mod-Osty-Damage-Detection-Modification>
+- 仓库地址：<https://github.com/Rim-World/STS2Mod-Osty-Damage-Detection-Modification>
 
 ## 功能
 
@@ -72,7 +72,7 @@ STS2Mod-修改奥斯提受击判定/
 ├── AGENTS.md              # 工作区规则
 ├── README.md              # 本文件
 ├── CHANGELOG.md           # 单文件更新日志（Keep a Changelog）
-├── LICENSE                # MIT
+├── LICENSE                # MITNC-1.0（MIT + No Claude）
 ├── .gitignore
 ├── 1.ADR/                 # 决策记录，ADR.md 为索引
 ├── 2.PLANS/               # 施工计划，PLANS.md 为索引
@@ -115,8 +115,8 @@ STS2Mod-修改奥斯提受击判定/
 - 本 mod 使用 opencode（桌面版）+ DeepSeek V4 Flash（0731，GA）完成，感谢梁圣。
 - 感谢《杀戮尖塔 2》制作组为方便玩家制作 mod 所做的努力。
 
-## 开源
+## 许可与仓库
 
-MIT 许可，见 [LICENSE](LICENSE)。
+本项目原创代码与文档采用 [MITNC-1.0（MIT + No Claude）](https://github.com/the-shop/mitnc) 许可，许可证全文见 [LICENSE](LICENSE)。该许可基于 MIT 风格条款，排除了 Anthropic, PBC 及其关联方，并要求衍生作品保留相同的排除条款；它是源码可用许可，不是 OSI 认可的开源许可。
 
 仓库地址：<https://github.com/Rim-World/STS2Mod-Osty-Damage-Detection-Modification>
